@@ -1,10 +1,21 @@
 ---
-import Shinkanseninfo from './Shinkanseninfo.astro';
-import Youtubestream from './Youtubestream.astro';
+import Shinkanseninfo from "./Shinkanseninfo.astro";
+import Youtubestream from "./Youtubestream.astro";
 ---
-<div id="main-content" class="p-4 bg-blue-900 text-white flex flex-col items-center">
-<p>タクシー待機場ライブ情報</p>
-<Youtubestream />
-<p>新幹線運行情報</p>
-<Shinkanseninfo />
+
+<div
+  id="main-content"
+  class="p-4 bg-blue-900 text-white flex flex-col items-center"
+>
+  <div id="stream" class="m-8 w-full rounded-2xl bg-green-900 p-4 text-center">
+    <h2 class="text-5xl font-bold m-4">タクシー待機場ライブ情報</h2>
+    <Youtubestream />
+  </div>
+  <div
+    id="shinkansen"
+    class="m-8 w-full rounded-2xl bg-green-900 p-4 text-center"
+  >
+    <h2 class="text-5xl font-bold m-4">新幹線運行情報</h2>
+    <Shinkanseninfo />
+  </div>
 </div>
