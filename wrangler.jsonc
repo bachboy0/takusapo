@@ -1,5 +1,8 @@
 {
   "name": "takusapo",
-  "compatibility_date": "2025-12-11", // Update to the day you deploy
-  "pages_build_output_dir": "./dist"
+  "compatibility_date": "2025-12-11",
+  "pages_build_output_dir": "./dist",
+  "assets": {
+    "directory": "./dist"
+  }
 }
