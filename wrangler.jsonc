@@ -1,5 +1,5 @@
 {
   "name": "takusapo",
   "compatibility_date": "2025-12-11",
-  "pages_build_output_dir": "./dist",
+  "pages_build_output_dir": "./dist"
 }
