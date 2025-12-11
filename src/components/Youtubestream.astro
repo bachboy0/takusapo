@@ -1,25 +1,44 @@
 ---
 const youtubeStreams = [
-    { name: "新大阪駅待機場", url: "https://www.youtube.com/embed/l_KhuN2nooY?si=ep0qArnw0T3ObZqA" },
-    { name: "新大阪駅乗り場", url: "https://www.youtube.com/embed/YRuBQ3136D0?si=TNPwNqWsOgC2ZBKG" },
-    { name: "新御堂筋", url: "https://www.youtube.com/embed/3gqzHOdDKp0?si=iy1VeYTWj-Gq0osv" },
-    { name: "大阪駅", url: "https://www.youtube.com/embed/jDCCynfjX9I?si=JhOYvi4V8R3-Q75x" },
-    { name: "北新地本通", url: "https://www.youtube.com/embed/GuQ2MuyvKWY?si=zy8V5EgDwCJYrWXk" }
+  {
+    name: "新大阪駅待機場",
+    url: "https://www.youtube.com/embed/l_KhuN2nooY?si=ep0qArnw0T3ObZqA",
+  },
+  {
+    name: "新大阪駅乗り場",
+    url: "https://www.youtube.com/embed/YRuBQ3136D0?si=TNPwNqWsOgC2ZBKG",
+  },
+  {
+    name: "新御堂筋",
+    url: "https://www.youtube.com/embed/3gqzHOdDKp0?si=iy1VeYTWj-Gq0osv",
+  },
+  {
+    name: "大阪駅",
+    url: "https://www.youtube.com/embed/jDCCynfjX9I?si=JhOYvi4V8R3-Q75x",
+  },
+  {
+    name: "北新地本通",
+    url: "https://www.youtube.com/embed/GuQ2MuyvKWY?si=zy8V5EgDwCJYrWXk",
+  },
 ];
 ---
 
-<div class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2.5 md:p-2.5 md:bg-gray-900">
-    {youtubeStreams.map((stream) => (
-        <div class="rounded-lg md:overflow-hidden bg-gray-800 p-2.5 text-4xl font-bold">
-            <p class="text-white text-center">{stream.name}</p>
-            <iframe
-                src={`${stream.url}&autoplay=1&mute=1&controls=0&fs=0&rel=0&showinfo=0&disablekb=1`}
-                title={stream.name}
-                class="w-full aspect-video border-0 block"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin"
-                allowfullscreen
-            ></iframe>
-        </div>
-    ))}
+<div
+  class="w-full grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2.5 md:p-2.5 md:bg-gray-900 rounded-3xl"
+>
+  {
+    youtubeStreams.map((stream) => (
+      <div class="rounded-2xl md:overflow-hidden bg-gray-800 p-3 m-3 text-4xl font-bold border-cyan-400 shadow-xl shadow-cyan-300/50">
+        <p class="text-white text-center pb-2 m-2">{stream.name}</p>
+        <iframe
+          src={`${stream.url}&autoplay=1&mute=1&controls=0&fs=0&rel=0&showinfo=0&disablekb=1`}
+          title={stream.name}
+          class="rounded-xl w-full aspect-video border-0 block"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        />
+      </div>
+    ))
+  }
 </div>
