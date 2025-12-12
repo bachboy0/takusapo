@@ -1,16 +1,37 @@
 ---
-// 新幹線の情報を表示するコンポーネント
-// JR東海の公式 JSON API から運行情報を取得
-
 ---
 
-<div class="w-full mx-auto my-auto overflow-hidden rounded-3xl flex justify-end">
+<div class="rounded-xl flex justify-center border-2 border-blue-400 shadow-xl shadow-blue-300/50 bg-gray-800" style="margin: 0; padding: 0;">
   <iframe
+    id="shinkansen-iframe"
     src="https://traininfo.jr-central.co.jp/shinkansen/sp/ja/ti09.html#tab3"
     title="JR東海 新幹線運行情報"
-    class="w-full border-0"
+    class="w-full border-0 rounded-xl"
     style="min-height: 1400px; min-width: 700px; overflow: hidden;"
-    scrolling="no"
     loading="lazy"
+    scrolling="no"
   ></iframe>
 </div>
+
+<script>
+  function adjustScale() {
+    const iframe = document.getElementById('shinkansen-iframe');
+    if (iframe) {
+      const container = iframe.parentElement;
+      const containerWidth = container?.clientWidth || 700;
+      const scale = Math.min(containerWidth / 700, 1);
+      
+      iframe.style.transform = `scale(${scale})`;
+      iframe.style.transformOrigin = 'top center';
+      
+      // iframeの縮小に合わせてコンテナの高さを調整し、下の余白を削除
+      if (container) {
+        // 1400はiframeのmin-height
+        container.style.height = `${1400 * scale}px`;
+      }
+    }
+  }
+
+  adjustScale();
+  window.addEventListener('resize', adjustScale);
+</script>

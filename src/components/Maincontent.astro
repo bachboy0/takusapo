@@ -6,20 +6,20 @@ import Linkbutton from "./Linkbutton.astro";
 
 <div
   id="main-content"
-  class="p-4 bg-blue-900 text-white flex flex-col items-center"
+  class="p-2 bg-blue-900 text-white flex flex-col items-center"
 >
-  <div id="stream" class="m-8 w-full rounded-2xl bg-green-900 p-4 text-center">
-    <h2 class="text-5xl font-bold m-4">タクシー待機場ライブ情報</h2>
+  <div id="stream" class="m-auto w-full rounded-2xl bg-green-900 text-center">
+    <h2 class="text-2xl font-bold m-4">タクシー待機場ライブ情報</h2>
     <Youtubeembed id="home" />
     <div
       id="shinkansen"
       class="w-full rounded-2xl bg-green-900 text-center"
     >
-      <h2 class="text-5xl font-bold m-4">新幹線運行情報</h2>
+      <h2 class="text-2xl font-bold m-4">新幹線運行情報</h2>
       <Shinkanseninfo />
     </div>
-    <div id="links" class="m-3 w-full rounded-2xl bg-green-900 p-4 text-center">
-      <h2 class="text-5xl font-bold m-4 justify-center">関連リンク</h2>
+    <div id="links" class="m-auto w-full rounded-xl bg-green-900 text-center p-2">
+      <h2 class="text-2xl font-bold m-4 justify-center">関連リンク</h2>
       <div class="flex flex-col gap-4">
       <Linkbutton href="/kanku/" text="関西国際空港ライブカメラ" />
       <Linkbutton href="https://jr-central.co.jp/" text="JR東海公式サイト" />
