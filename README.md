@@ -1,242 +1,290 @@
-# Takusapo
+# 大阪タクサポ (Osaka Taxi Support)
 
-A modern web application built with [Astro](https://astro.build) focused on speed, simplicity, and great developer experience. This repository contains the source code for the Takusapo site.
+A real-time information hub for taxi drivers in the Osaka area, built with [Astro](https://astro.build) and deployed on Cloudflare Pages. The application provides live camera feeds, traffic conditions, and transportation status to help drivers make informed decisions.
 
-[![Astro](https://img.shields.io/badge/astro-4.x-ff5d5d?logo=astro&logoColor=white)](https://astro.build)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ESNext-f7df1e?logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-[![CSS](https://img.shields.io/badge/CSS-Modern-2965f1?logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-
-> Tech composition: Astro (~94.1%), JavaScript (~5.3%), CSS (~0.6%)
+[![Astro](https://img.shields.io/badge/astro-5.x-ff5d5d?logo=astro&logoColor=white)](https://astro.build)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.x-38bdf8?logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare-Pages-f38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Enabled-3178c6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 ## Table of Contents
 
 - [Overview](#overview)
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
 - [Development](#development)
 - [Building & Deployment](#building--deployment)
-- [Configuration](#configuration)
-- [Testing & Quality](#testing--quality)
+- [Architecture](#architecture)
 - [Contributing](#contributing)
-- [Roadmap](#roadmap)
 - [License](#license)
-- [Acknowledgements](#acknowledgements)
 
 ## Overview
 
-Takusapo is an Astro-based site that leverages partial hydration and island architecture to deliver fast, content-rich pages with minimal JavaScript. It’s designed for maintainability and performance out of the box.
+大阪タクサポ (Osaka Taxi Support) is a web application designed specifically for taxi drivers operating in the Osaka metropolitan area. It provides real-time information to help drivers:
 
-Use cases:
-- Static site or blog with dynamic components
-- Marketing site with great Lighthouse scores
-- Documentation or content-heavy site with excellent SEO
+- Monitor live camera feeds from key taxi locations (Shin-Osaka Station, Osaka Station, Kita-Shinchi, etc.)
+- Check Shinkansen (bullet train) operation status for passenger flow predictions
+- View live conditions at Kansai International Airport taxi stands
+- Access quick links to transportation-related resources
+
+The application uses Astro's island architecture for optimal performance and is deployed on Cloudflare's edge network for low-latency access across Japan.
+
+**Key Use Cases:**
+- Real-time monitoring of taxi waiting areas and stands
+- Traffic and passenger flow assessment
+- Quick access to transportation status information
+- Mobile-friendly interface for on-the-go access
 
 ## Features
 
-- Ultra-fast static rendering with Astro
-- Island architecture for interactive components
-- Modern JavaScript (ESNext) and modular CSS
-- Image optimization and assets pipeline
-- SEO-friendly metadata and sitemap support
-- Configurable deployment targets (Vercel/Netlify/Static)
-- Easy content authoring with Markdown/MDX (if enabled)
-
-## Screenshots
-
-Add screenshots or GIFs here to showcase pages or components.
-
-```
-./public/images/screenshot-home.png
-./public/images/screenshot-component.png
-```
+- **Live Camera Feeds**: Real-time YouTube streams from multiple locations
+  - 新大阪駅待機場 (Shin-Osaka Station Waiting Area)
+  - 新大阪駅乗り場 (Shin-Osaka Station Taxi Stand)
+  - 新御堂筋 (Shin-Midosuji Avenue)
+  - 大阪駅 (Osaka Station)
+  - 北新地本通 (Kita-Shinchi Main Street)
+- **Shinkansen Status**: Embedded JR Central operation information
+- **Airport Cameras**: Dedicated page for Kansai International Airport
+- **Responsive Design**: Optimized for mobile devices and tablets
+- **Fast Performance**: Static generation with edge deployment
+- **Auto-play Streams**: Muted video playback for quick monitoring
 
 ## Tech Stack
 
-- Framework: Astro
-- Language: JavaScript (ESNext)
-- Styling: CSS (utility or component-level)
-- Optional: MDX/Markdown content, icon sets, and integrations
+### Core Technologies
+- **Framework**: [Astro](https://astro.build) 5.16.5 - Modern static site generator
+- **Styling**: [Tailwind CSS](https://tailwindcss.com) 4.1.18 - Utility-first CSS framework
+- **Language**: TypeScript/JavaScript (ESNext)
+- **Runtime**: Node.js 18+
+
+### Deployment
+- **Platform**: [Cloudflare Pages](https://pages.cloudflare.com) - Edge deployment
+- **Adapter**: @astrojs/cloudflare 12.6.12 - Astro to Cloudflare integration
+- **CLI**: Wrangler 4.54.0 - Cloudflare development tool
+
+### External Integrations
+- **YouTube API**: Live camera stream embeds
+- **JR Central**: Shinkansen operation status iframe
 
 ## Project Structure
 
-An Astro project typically looks like this:
-
 ```
-.
-├── public/                # Static assets
+takusapo/
+├── public/                      # Static assets
+│   └── favicon.svg             # Site favicon
 ├── src/
-│   ├── components/        # Reusable UI components (.astro/.jsx)
-│   ├── layouts/           # Page layouts
-│   ├── pages/             # Route-based pages
-│   ├── styles/            # Global or modular CSS
-│   └── data/              # JSON, YAML, or content helpers
-├── astro.config.mjs       # Astro configuration
-├── package.json
-└── tsconfig.json          # Optional if TypeScript is used
+│   ├── assets/                 # Build-time processed assets
+│   ├── components/             # Reusable Astro components
+│   │   ├── Linkbutton.astro   # Navigation link component
+│   │   ├── Maincontent.astro  # Main homepage content
+│   │   ├── Shinkanseninfo.astro # Shinkansen status display
+│   │   ├── Youtubecambutton.astro # Camera control buttons
+│   │   └── Youtubeembed.astro # YouTube stream grid
+│   ├── layouts/                # Page layouts
+│   │   ├── Header.astro       # Site header with branding
+│   │   ├── Footer.astro       # Footer with copyright & disclaimer
+│   │   └── Layout.astro       # Base HTML layout
+│   ├── pages/                  # Route-based pages
+│   │   ├── index.astro        # Homepage (/)
+│   │   └── kanku.astro        # Kansai Airport page (/kanku/)
+│   └── styles/
+│       └── global.css          # Global CSS styles
+├── astro.config.mjs            # Astro configuration
+├── package.json                # Dependencies and scripts
+├── tsconfig.json               # TypeScript configuration
+├── wrangler.jsonc              # Cloudflare Workers config
+├── ARCHITECTURE.md             # Detailed architecture documentation
+└── LICENSE                     # MIT License
 ```
-
-Your repository may differ; update this section to reflect the actual structure.
 
 ## Getting Started
 
-Prerequisites:
-- Node.js 18+ (recommended)
-- npm, pnpm, or yarn
+### Prerequisites
 
-Install dependencies:
+- **Node.js**: Version 18 or higher (recommended: latest LTS)
+- **npm**: Comes with Node.js (or use pnpm/yarn)
+- **Git**: For cloning the repository
+
+### Installation
+
+1. Clone the repository:
 ```bash
-# Using npm
-npm install
-
-# Or pnpm
-pnpm install
-
-# Or yarn
-yarn
+git clone https://github.com/bachboy0/takusapo.git
+cd takusapo
 ```
 
-Run the development server:
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
 ```bash
 npm run dev
 ```
 
-By default, Astro serves at:
-- Local: http://localhost:4321
-- Network: visible with `--host` flag
+4. Open your browser and navigate to:
+```
+http://localhost:4321
+```
+
+The site will automatically reload when you make changes to the source files.
 
 ## Development
 
-Common scripts:
+### Available Scripts
+
 ```bash
-# Start dev server
+# Start development server with hot reload
 npm run dev
-
-# Type-check (if TypeScript enabled)
-npm run typecheck
-
-# Lint (if ESLint configured)
-npm run lint
-
-# Format (if Prettier configured)
-npm run format
 
 # Build for production
 npm run build
 
-# Preview built site locally
+# Preview production build locally
 npm run preview
+
+# Run Astro CLI commands
+npm run astro
 ```
 
-Recommended practices:
-- Use .astro components for islands and minimal JS
-- Keep components small and focused
-- Co-locate styles with components when possible
-- Prefer static data where feasible; fetch on the server
+### Development Guidelines
+
+1. **Component Development**
+   - Create reusable `.astro` components in `src/components/`
+   - Use Astro's component syntax for optimal performance
+   - Keep components focused and single-purpose
+
+2. **Styling**
+   - Use Tailwind CSS utility classes
+   - Add custom styles in `src/styles/global.css` if needed
+   - Follow responsive-first design principles
+
+3. **Pages**
+   - Add new pages in `src/pages/` directory
+   - File names map directly to routes (e.g., `about.astro` → `/about/`)
+   - Use layouts for consistent structure
+
+4. **External Content**
+   - All embedded content must use HTTPS
+   - Set proper `loading="lazy"` for iframes
+   - Test responsive behavior across devices
 
 ## Building & Deployment
 
-Build:
+### Production Build
+
+Build the site for production:
 ```bash
 npm run build
 ```
 
-Deployment options:
-- Static hosting (e.g., GitHub Pages, Netlify, Vercel)
-- Node adapter for SSR (if required)
+This generates optimized static files in the `./dist/` directory.
 
-Example: Deploy to Vercel
-1. Install adapter:
-   ```bash
-   npm i -D @astrojs/vercel
-   ```
-2. Update `astro.config.mjs`:
-   ```js
-   import { defineConfig } from 'astro/config';
-   import vercel from '@astrojs/vercel/static'; // or @astrojs/vercel/server
+### Preview Production Build
 
-   export default defineConfig({
-     output: 'server', // or 'static' based on needs
-     adapter: vercel(),
-   });
-   ```
-3. Push to GitHub and connect the repo in Vercel.
-
-Example: Deploy to Netlify
-1. Install adapter:
-   ```bash
-   npm i -D @astrojs/netlify
-   ```
-2. Update `astro.config.mjs` with `adapter: netlify()`.
-
-For static hosting, ensure the build outputs to `dist/` and upload that directory.
-
-## Configuration
-
-Key files:
-- `astro.config.mjs`: site config, integrations, adapters
-- `package.json`: scripts and dependencies
-- `.env` / `.env.*`: environment variables (if needed)
-
-Environment variables:
-- Add secrets (API keys, endpoints) via `.env` and do not commit them.
-- Use `import.meta.env` within Astro.
-
-SEO:
-- Set `site` in `astro.config.mjs` for correct sitemap and canonical URLs.
-- Add meta tags in layouts (title, description, open graph).
-
-## Testing & Quality
-
-Suggested setup:
-- ESLint for linting
-- Prettier for formatting
-- Playwright/Vitest for component or integration tests (optional)
-
-Example scripts:
-```json
-{
-  "scripts": {
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "test": "vitest",
-    "typecheck": "tsc --noEmit"
-  }
-}
+Test the production build locally:
+```bash
+npm run preview
 ```
+
+### Deploy to Cloudflare Pages
+
+#### Option 1: Automatic Deployment (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to Cloudflare Pages
+3. Configure build settings:
+   - **Build command**: `npm run build`
+   - **Build output directory**: `dist`
+4. Cloudflare will automatically deploy on every push
+
+#### Option 2: Manual Deployment with Wrangler
+
+```bash
+# Install Wrangler CLI globally (if not already installed)
+npm install -g wrangler
+
+# Build the project
+npm run build
+
+# Deploy to Cloudflare Pages
+wrangler pages deploy dist
+```
+
+### Environment Variables
+
+If you need to add environment variables:
+
+1. Create a `.env` file in the project root (DO NOT commit this file)
+2. Add your variables:
+   ```
+   PUBLIC_API_KEY=your_key_here
+   ```
+3. Access in your code using `import.meta.env.PUBLIC_API_KEY`
+4. Add production variables in Cloudflare Pages dashboard
+
+## Architecture
+
+For detailed architecture documentation, see [ARCHITECTURE.md](./ARCHITECTURE.md).
+
+**Key architectural features:**
+- **Island Architecture**: Minimal JavaScript for optimal performance
+- **Edge Deployment**: Global CDN via Cloudflare for low latency
+- **Component-Based**: Reusable Astro components
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **External Integrations**: YouTube embeds and JR Central iframe
 
 ## Contributing
 
-Contributions are welcome!
-- Fork the repo
-- Create a feature branch: `feat/some-feature`
-- Commit with conventional messages
-- Open a pull request with a clear description and screenshots
+Contributions are welcome! Here's how you can help:
 
-Please open an issue for bugs or feature requests before large changes.
+### Reporting Issues
 
-## Roadmap
+- Check existing issues before creating a new one
+- Provide clear reproduction steps
+- Include screenshots for UI issues
+- Mention your browser/device information
 
-- Improve accessibility and Lighthouse scores
-- Add content authoring pipeline (Markdown/MDX)
-- Introduce CSS tooling (e.g., Tailwind/PostCSS) if desired
-- Set up CI for lint/test/build checks
-- Add i18n support if needed
+### Submitting Pull Requests
+
+1. Fork the repository
+2. Create a feature branch:
+   ```bash
+   git checkout -b feat/your-feature-name
+   ```
+3. Make your changes following the development guidelines
+4. Test your changes thoroughly
+5. Commit with clear, descriptive messages:
+   ```bash
+   git commit -m "feat: add traffic alert feature"
+   ```
+6. Push to your fork and submit a pull request
+7. Include screenshots/videos for UI changes
+
+### Code Style
+
+- Follow existing code patterns and conventions
+- Use TypeScript types where applicable
+- Write descriptive component and variable names
+- Keep functions small and focused
+- Add comments for complex logic
 
 ## License
 
-Specify your license here (e.g., MIT). If none is chosen, consider adding one:
-- Create `LICENSE` with an appropriate SPDX identifier.
+This project is licensed under the MIT License - see the [LICENSE](./LICENSE) file for details.
 
-## Acknowledgements
+## Safety Notice
 
-- [Astro](https://astro.build) for the framework
-- Open-source community for tools and integrations
+**重要 (Important)**: 
+運転中の使用は絶対に避けてください。必ず安全な場所に停車してからご利用ください。
+
+When using this application, always ensure you are safely parked. Never use while driving.
 
 ---
 
-Maintainer: @bachboy0
+**Maintainer**: [@bachboy0](https://github.com/bachboy0)
 
-If you have questions or feedback, please open an issue or start a discussion.
+For questions, issues, or feature requests, please [open an issue](https://github.com/bachboy0/takusapo/issues) on GitHub.
